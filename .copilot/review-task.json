@@ -1,0 +1,10 @@
+{
+  "task": "Review current Playwright project structure before embedding code review agent",
+  "steps": [
+    "Read root files: package.json, tsconfig.json, playwright.config.ts",
+    "List tests/ directory and existing specs",
+    "Identify Page Object Model usage",
+    "Detect linting/formatting setup",
+    "Map out where the agent should plug in"
+  ]
+}

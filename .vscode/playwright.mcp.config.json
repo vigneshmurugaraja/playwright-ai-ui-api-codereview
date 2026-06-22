@@ -1,0 +1,22 @@
+{
+  "browser": {
+    "launchOptions": {
+      "headless": false
+    },
+    "contextOptions": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    }
+  },
+  "outputDir": "./test-artifacts/mcp",
+  "saveSession": true,
+  "console": {
+    "level": "info"
+  },
+  "snapshot": {
+    "mode": "full"
+  },
+  "codegen": "typescript"
+}
