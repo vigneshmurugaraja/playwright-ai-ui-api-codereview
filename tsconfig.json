@@ -22,6 +22,7 @@
     "pages/**/*.ts",
     "tests/**/*.ts",
     "utils/**/*.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "utils/*.ts"
   ]
 }
