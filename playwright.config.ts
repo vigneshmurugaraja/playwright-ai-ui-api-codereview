@@ -13,7 +13,25 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 1 : 0,
   workers: isCI ? 2 : undefined,
-  reporter: [['html', { open: 'never' }], ['list']],
+  reporter: [
+    ['html', { open: 'never' }],
+    ['list'],
+    [
+      'allure-playwright',
+      {
+        resultsDir: 'allure-results',
+        detail: true,
+        suiteTitle: true,
+        environmentInfo: {
+          Framework: 'Playwright + TypeScript',
+          Base_URL: baseURL,
+          Node_Version: process.version,
+          OS: process.platform,
+          CI: String(isCI),
+        },
+      },
+    ],
+  ],
   timeout: 90_000,
   expect: {
     timeout: 10_000,

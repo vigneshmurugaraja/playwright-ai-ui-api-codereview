@@ -14,6 +14,8 @@ export * from './retry';
 export * from './dates';
 export * from './strings';
 export * from './logger';
+// allure reporting helpers
+export * from './allure';
 // newly added
 export * from './dataProvider';
 export * from './env';

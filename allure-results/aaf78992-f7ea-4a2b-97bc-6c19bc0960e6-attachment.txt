@@ -1,0 +1,7 @@
+Navigate to the trading home page
+Open Retail Deals menu then wait and click Gas Auction
+Clicked Gas Auction link, waiting for navigation to complete
+After clicking, check navigation to the Gas Auction route
+Gas Auction deal tile found, attempting to open via POM method
+Gas Auction deal record is visible, clicking to open now
+Clicked on the Gas Auction deal tile, waiting for deal details page to load
