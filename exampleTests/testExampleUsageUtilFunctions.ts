@@ -95,7 +95,7 @@ import {
   extractNumbers,
   // logger
   logger,
-} from '../../utils';
+} from '../utils';
 
 /**
  * REFERENCE EXAMPLE — demonstrates every utility function.
