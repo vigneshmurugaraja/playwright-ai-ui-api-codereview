@@ -16,6 +16,7 @@
     "review:changed": "ts-node code-review-agent/index.ts --changed",
     "review:staged": "ts-node code-review-agent/index.ts --staged",
     "review:report": "ts-node code-review-agent/index.ts --report",
+    "review:ai": "ts-node code-review-agent/index.ts --changed --ai --report",
     "test:trade": "playwright test tests/tradingAppPOM.spec.ts",
     "test:trade:headed": "playwright test --headed tests/tradingAppPOM.spec.ts"
   },
@@ -30,6 +31,7 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "mssql": "^12.6.0"
+    "mssql": "^12.6.0",
+    "openai": "^6.44.0"
   }
 }

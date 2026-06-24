@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "module": "commonjs",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",  // replaces deprecated "node"
     "lib": ["ES2022", "DOM"],
     "types": ["node", "@playwright/test"],
     "strict": true,
@@ -23,6 +24,7 @@
     "tests/**/*.ts",
     "utils/**/*.ts",
     "playwright.config.ts",
-    "utils/*.ts"
+    "utils/*.ts",
+    "code-review-agent/**/*.ts"
   ]
 }

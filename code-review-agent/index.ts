@@ -9,6 +9,8 @@ function hasFlag(name: string): boolean {
 }
 
 async function main(): Promise<void> {
+  if (hasFlag('--ai')) agentConfig.ai.enabled = true; // CLI override
+
   const mode = hasFlag('--staged') ? 'staged' : hasFlag('--changed') ? 'changed' : 'all';
 
   let files: string[] | undefined;

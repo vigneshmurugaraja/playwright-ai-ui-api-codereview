@@ -6,6 +6,7 @@ export interface Finding {
   rule: string;
   severity: Severity;
   message: string;
+  source?: 'rule' | 'ai'; // NEW: distinguish in reports
 }
 
 export interface RuleContext {
