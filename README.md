@@ -1,6 +1,10 @@
 # Playwright AI Copilot
 
-A Playwright + TypeScript UI automation framework using the Page Object Model, with an embedded **code review agent** for test quality checks and an integrated **Playwright MCP** server for VS Code.
+A Playwright + TypeScript UI & API automation framework using the Page Object Model, a rich reusable **utility library**, composable **fixtures**, an embedded **code review agent**, and an integrated **Playwright MCP** server for VS Code.
+
+**Author:** Vignesh Murugaraja
+
+> 📐 For framework design, fixtures composition, and the utility catalogue, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 ## Table of contents
 
@@ -8,6 +12,7 @@ A Playwright + TypeScript UI automation framework using the Page Object Model, w
 - [Prerequisites](#prerequisites)
 - [Setup](#setup)
 - [Running tests](#running-tests)
+- [Writing a test](#writing-a-test)
 - [Code review agent](#code-review-agent)
 - [Playwright MCP setup](#playwright-mcp-setup)
 - [Notes](#notes)
@@ -17,17 +22,16 @@ A Playwright + TypeScript UI automation framework using the Page Object Model, w
 ```
 Playwright-AI-Copilot
 ├── .vscode/                  # MCP server config for VS Code
-├── code-review-agent/        # Local code review agent
-│   ├── agent.config.ts       # Scan globs, ignore globs, fail behavior
-│   ├── index.ts              # CLI entry point + flags
-│   ├── reviewer.ts           # Orchestrates scan + rules
-│   ├── rules/                # Lint rules (waits, locators, assertions)
-│   ├── types/                # Shared types (Finding, Rule, etc.)
-│   └── utils/                # File scanner, git diff, logger, reporter
+├── code-review-agent/        # Local code review agent (lint rules for tests)
 ├── e2e/                      # Example end-to-end specs
-├── fixtures/                 # Custom Playwright fixtures
+├── fixtures/                 # Composable Playwright fixtures (UI + API)
+│   ├── uiFixtures.ts         # Page-object / browser fixtures
+│   ├── apiFixtures.ts        # Authenticated API context + token
+│   ├── index.ts              # Merges UI + API into a single `test`
+│   └── fixtures.ts           # Back-compat shim (re-exports from index)
 ├── pages/                    # Page Object Model classes
 ├── tests/                    # Test specs (DealCapture, example, Setup)
+├── utils/                    # Reusable utility library (see ARCHITECTURE.md)
 ├── playwright.config.ts      # Playwright configuration
 ├── tsconfig.json             # TypeScript config with path aliases
 └── package.json              # Scripts and dependencies
@@ -48,9 +52,20 @@ npx playwright install
 Create a `.env` file in the project root:
 
 ```ini
+# Application
 BASE_URL=https://tradingtest.stanwell.com/#/
 TRADE_USER=your_username
 TRADE_PASS=your_password
+
+# Optional: supply a token to skip the API login round-trip (great for CI)
+API_TOKEN=
+
+# Database (optional — only needed for DB validation tests)
+DB_SERVER=your-sql-server.database.windows.net
+DB_NAME=TradingDB
+DB_USER=your_db_user
+DB_PASS=your_db_password
+DB_PORT=1433
 ```
 
 ## Running tests
@@ -80,6 +95,38 @@ npm run report
 # Generate tests with codegen
 npm run codegen
 ```
+
+## Writing a test
+
+Import `test` and `expect` from the **fixtures barrel** — you get UI and API fixtures together, resolved lazily (only what you destructure is initialized).
+
+```typescript
+import { test, expect } from '../fixtures';
+import { apiPost, apiDelete, assertVisible } from '../utils';
+
+// UI-only — API auth is NOT triggered
+test('dashboard loads', async ({ tradingHome }) => {
+  await tradingHome.open();
+});
+
+// API-only — no browser spun up
+test('fetch trades', async ({ apiContext }) => {
+  const res = await apiContext.get('/trades');
+  expect(res.ok()).toBeTruthy();
+});
+
+// Hybrid — seed via API, verify via UI, clean up via API
+test('seed then verify', async ({ apiContext, tradingHome }) => {
+  const trade = await apiPost<{ id: string }>(apiContext, '/trades', {
+    market: 'NSW', volume: 150, price: 85.5,
+  });
+  await tradingHome.open();
+  await assertVisible(tradingHome.page, `[data-trade-id="${trade.id}"]`);
+  await apiDelete(apiContext, `/trades/${trade.id}`);
+});
+```
+
+For data-driven, DB validation, and the full utility catalogue, see **[ARCHITECTURE.md](ARCHITECTURE.md)** and the runnable references in `tests/example/`.
 
 ## Code review agent
 
