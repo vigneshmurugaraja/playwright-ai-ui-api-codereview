@@ -1,7 +1,7 @@
 import { test, expect } from '../../fixtures/fixtures';
 
 test.describe('Trading Portal - Gas Auction Deal - Smoke Test', () => {
-  test.only('navigate to trading site and open Gas Auction deal', async ({ tradingHome, gasAuction }) => {
+  test('navigate to trading site and open Gas Auction deal', async ({ tradingHome, gasAuction }) => {
     console.log('Navigate to the trading home page');
     await tradingHome.goto();
 

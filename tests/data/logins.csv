@@ -1,0 +1,4 @@
+username,password,outcome
+trader1,Secret123,success
+baduser,wrongpass,failure
+,,failure

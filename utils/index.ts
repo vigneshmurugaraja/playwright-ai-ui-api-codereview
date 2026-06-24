@@ -14,3 +14,14 @@ export * from './retry';
 export * from './dates';
 export * from './strings';
 export * from './logger';
+// newly added
+export * from './dataProvider';
+export * from './env';
+export * from './elementState';
+export * from './auth';
+export * from './testData';
+// database
+export * from './database';
+export * from './dbAssertions';
+//API client
+export * from './apiClient';

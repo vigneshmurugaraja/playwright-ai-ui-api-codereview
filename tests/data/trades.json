@@ -1,0 +1,5 @@
+[
+  { "market": "NSW", "volume": "100", "price": "85.50", "expected": "Accepted" },
+  { "market": "QLD", "volume": "250", "price": "92.00", "expected": "Accepted" },
+  { "market": "VIC", "volume": "0",   "price": "10.00", "expected": "Rejected" }
+]
