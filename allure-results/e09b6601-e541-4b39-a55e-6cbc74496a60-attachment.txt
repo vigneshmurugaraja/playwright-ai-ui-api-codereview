@@ -1,4 +1,0 @@
-Navigate to the trading home page
-Open Retail Deals menu then wait and click Gas Auction
-Clicked Gas Auction link, waiting for navigation to complete
-After clicking, check navigation to the Gas Auction route
