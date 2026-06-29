@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { GoogleHomePage } from '../../pages/example/googleHomePage';
+import { GoogleHomePage } from '../pages/example/googleHomePage';
 
 test.use({ httpCredentials: undefined });
 test.describe('Google search', () => {

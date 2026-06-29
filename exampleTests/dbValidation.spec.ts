@@ -9,7 +9,7 @@ import {
   assertColumnEquals,
   disconnectDb,
   logger,
-} from '../../utils';
+} from '../utils';
 
 test.afterAll(async () => {
   await disconnectDb();
